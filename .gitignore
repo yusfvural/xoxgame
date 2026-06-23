@@ -1,0 +1,5 @@
+/xoxgame/node_modules/
+/xoxgame/.env
+~$*.docx
+.DS_Store
+Thumbs.db

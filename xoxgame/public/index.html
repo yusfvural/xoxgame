@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XOX Oyunu</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">XOX Oyunu</h1>
+            <p class="tagline">Modunu seç, davet gönder, oyna.</p>
+        </header>
+
+        <div class="meta is-hidden" id="metaPanel">
+            <span class="chip" id="modeChip">Mode: -</span>
+            <span class="chip chip--ghost" id="playerChip">Player: -</span>
+        </div>
+
+        <div class="controls" id="controls">
+            <button class="btn" id="startButton">Aynı bilgisayardan oyna</button>
+            <button class="btn btn--accent" id="startButtonAI">Bilgisayara karşı oyna</button>
+            <button class="btn btn--secondary" id="networkButton">Online oyna</button>
+        </div>
+
+        <div class="difficulty-selector is-hidden" id="difficultySelector">
+            <h2 class="difficulty-title">Zorluk Seviyesi Seç</h2>
+            <div class="difficulty-buttons">
+                <button class="btn btn--difficulty" data-difficulty="easy">
+                    <span class="difficulty-icon">😊</span>
+                    <span class="difficulty-name">Kolay</span>
+                    <span class="difficulty-desc">Rasgele hamleler</span>
+                </button>
+                <button class="btn btn--difficulty" data-difficulty="normal">
+                    <span class="difficulty-icon">🤔</span>
+                    <span class="difficulty-name">Normal</span>
+                    <span class="difficulty-desc">Akıllı savunma</span>
+                </button>
+                <button class="btn btn--difficulty" data-difficulty="hard">
+                    <span class="difficulty-icon">😎</span>
+                    <span class="difficulty-name">Zor</span>
+                    <span class="difficulty-desc">Minimax algoritması</span>
+                </button>
+                <button class="btn btn--difficulty" data-difficulty="impossible">
+                    <span class="difficulty-icon">🤖</span>
+                    <span class="difficulty-name">İmkansız</span>
+                    <span class="difficulty-desc">Mükemmel oyun</span>
+                </button>
+            </div>
+            <button class="btn btn--outline" id="backToDifficulty">Geri Dön</button>
+        </div>
+
+        <div class="status is-hidden" id="status">
+            <div class="status__content">
+                <span class="status__label" id="statusLabel">Hazır</span>
+                <span class="status__meta" id="statusMeta"></span>
+            </div>
+            <div class="timer is-hidden" id="timer">
+                <div class="timer__circle">
+                    <svg class="timer__svg" viewBox="0 0 100 100" overflow="visible">
+                        <circle class="timer__track" cx="50" cy="50" r="45"></circle>
+                        <circle class="timer__progress" cx="50" cy="50" r="45" id="timerProgress"></circle>
+                    </svg>
+                    <span class="timer__text" id="timerText">10</span>
+                </div>
+                <span class="timer__label">Kalan Süre</span>
+            </div>
+            <div class="progress-bar is-hidden" id="progressBar">
+                <div class="progress-bar__fill" id="progressBarFill"></div>
+            </div>
+        </div>
+
+        <div class="network-info is-hidden" id="networkInfo">
+            <p class="network-info__text">Paylaşmak için davet linki:</p>
+            <div class="network-info__link" id="networkLink"></div>
+            <button class="btn btn--outline network-info__copy" id="copyLinkButton">Linki kopyala</button>
+        </div>
+
+        <div class="game-board is-hidden" id="gameBoard">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <div class="actions is-hidden" id="gameActions">
+            <button class="btn btn--outline" id="resetButton">Oyunu sıfırla</button>
+            <button class="btn btn--outline" id="backButton">Mod seçimine dön</button>
+            <button class="btn btn--primary is-hidden" id="exportGifButton">
+                <span class="btn-icon">📹</span> GIF İndir
+            </button>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    
+    <!-- Canvas for GIF recording (hidden) -->
+    <canvas id="gifCanvas" style="display: none;"></canvas>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
